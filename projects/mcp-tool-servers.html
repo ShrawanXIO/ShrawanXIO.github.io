@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP servers for browser automation in Python | MCP tool servers</title>
+<meta name="description" content="Three Model Context Protocol servers built with FastMCP in Python. They give AI agents 12 tools, including Playwright browser actions and a restricted file reader."><meta name="author" content="Sravan Yenumula"><meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shrawanxio.github.io/projects/mcp-tool-servers.html"><meta name="theme-color" content="#07282d">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shrawanxio.github.io/projects/mcp-tool-servers.html"><meta property="og:title" content="MCP servers for browser automation in Python"><meta property="og:description" content="Three Model Context Protocol servers built with FastMCP in Python. They give AI agents 12 tools, including Playwright browser actions and a restricted file reader."><meta property="og:image" content="https://shrawanxio.github.io/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "name": "MCP tool servers", "headline": "MCP servers for browser automation in Python", "description": "Three Model Context Protocol servers built with FastMCP in Python. They give AI agents 12 tools, including Playwright browser actions and a restricted file reader.", "url": "https://shrawanxio.github.io/projects/mcp-tool-servers.html", "codeRepository": "https://github.com/ShrawanXIO/MCP_AgentLearning", "programmingLanguage": "Python", "author": {"@type": "Person", "@id": "https://shrawanxio.github.io/#me", "name": "Sravan Yenumula", "url": "https://shrawanxio.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sravan Yenumula", "item": "https://shrawanxio.github.io/"}, {"@type": "ListItem", "position": 2, "name": "MCP tool servers", "item": "https://shrawanxio.github.io/projects/mcp-tool-servers.html"}]}]}</script>
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07282d;--deep:#041c20;--panel:#0d383e;--hov:#12454c;--line:#2a5a60;--ink:#f4f0e4;--soft:#b4cbc9;--acc:#ffc247;--ok:#7fd6c2;--bad:#ff8f76;--glass:#0a3036d9;--sheet:#0b343af2;--tint:#ffffff1c;--rim:#ffffff1f;--shade:#000c;--gold:#ffc247;--head:Archivo,"Arial Black",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f4f8f7;--deep:#e2ecea;--panel:#fff;--hov:#fff8e8;--line:#b3c7c4;--ink:#07282d;--soft:#3f5d5e;--acc:#855400;--ok:#0a7560;--bad:#b03418;--glass:#ffffffd1;--sheet:#fffffff5;--tint:#07282d14;--rim:#07282d1f;--shade:#07282d40}}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f8f7;--deep:#e2ecea;--panel:#fff;--hov:#fff8e8;--line:#b3c7c4;--ink:#07282d;--soft:#3f5d5e;--acc:#855400;--ok:#0a7560;--bad:#b03418;--glass:#ffffffd1;--sheet:#fffffff5;--tint:#07282d14;--rim:#07282d1f;--shade:#07282d40}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2{font-family:var(--head);font-stretch:112%;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}h1{font-size:clamp(34px,6vw,60px)}h2{font-size:26px;letter-spacing:0;margin:44px 0 10px}
+a{color:var(--acc)}p{margin:0 0 14px}main{max-width:780px;margin:auto;padding:40px 20px 90px}.k{color:var(--acc);font-weight:600;margin-bottom:14px}.lead{font-size:21px;color:var(--soft);margin:20px 0 26px}
+header{background:var(--deep);padding:12px 20px}header div{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px}header a{color:var(--ink);text-decoration:none;font:650 16px/1.2 var(--head)}header img{width:42px;height:42px;border-radius:50%}header a.b{margin-left:auto;color:var(--acc)}
+.fig{display:flex;align-items:baseline;gap:14px;border-block:1px solid var(--line);padding:18px 0;color:var(--soft)}.fig b{font:700 44px/1 var(--head);color:var(--ink)}
+ol{list-style:none;margin:14px 0;padding:0;border-left:2px solid var(--gold)}ol li{padding:9px 0 9px 22px;position:relative;font-weight:500}ol li::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:26px;background:var(--gold);color:#1d1600;font-weight:600;text-decoration:none;margin:8px 10px 0 0}.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.more{padding:0;list-style:none}.more li{border-top:1px solid var(--line);padding:14px 0}footer{background:var(--deep);color:var(--soft);padding:26px 20px;font-size:15px;text-align:center}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+</style></head><body>
+<header><div><a href="../"><img src="../favicon.png" alt="" width="42" height="42"></a><a href="../">Sravan Yenumula</a><a class="b" href="../#projects">All projects</a></div></header>
+<main>
+<p class="k">MCP tool servers, AI engineering</p>
+<h1>MCP servers for browser automation in Python</h1>
+<p class="lead">Three small servers that give an AI agent safe, well-defined tools.</p>
+<p class="fig"><b>12</b>tools across 3 servers</p>
+<h2>The problem</h2><p>A model can only describe an action unless it has tools with clear inputs and limits.</p>
+<h2>How it works</h2><ol><li>Agent picks a tool</li><li>MCP server validates the call</li><li>Playwright, file or maths action runs</li><li>Result returns to the agent</li></ol><p>FastMCP servers in Python: six browser actions, a file reader protected against leaving its folder, and a calculator for testing the connection.</p>
+<h2>Playwright server</h2><p>Six tools let an agent open a page, click, fill a field, take a screenshot, read the content and close the browser.</p><h2>File reader server</h2><p>Two tools list and read files. Access is limited to one base folder, with protection against paths that try to leave it.</p><h2>Calculator server</h2><p>Four simple maths tools. It is the quickest way to confirm that an agent and an MCP server are talking to each other.</p>
+<h2>Status</h2><p>Working examples. Automated tests are the next step.</p>
+<h2>Built with</h2><p>Python, FastMCP, Playwright</p>
+<p><a class="btn" href="https://github.com/ShrawanXIO/MCP_AgentLearning">View code on GitHub</a><a class="btn o" href="../#contact">Contact me</a></p>
+<h2>About the author</h2><p><a href="../">Sravan Yenumula</a> is an AI engineer and senior SDET in India with 10+ years in quality engineering. He builds AI agents that test software, and automation frameworks in C# and Playwright.</p>
+<h2>Related projects</h2><ul class="more"><li><a href="trace-ai-test-case-generator.html">AI test case generator with multi-agent RAG</a></li><li><a href="localflow-ai-testing-toolkit.html">AI testing toolkit with LangChain and AutoGen</a></li><li><a href="playwright-reqnroll-bdd-framework.html">Playwright BDD framework in C# with Reqnroll</a></li></ul>
+</main><footer>Designed and built by Shrawan</footer></body></html>
